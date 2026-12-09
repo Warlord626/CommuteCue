@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Location -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- Alarm-style notification -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Geofences don't survive a reboot — must re-register them -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".CommuteCueApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.CommuteCue"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CommuteCue">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Full-screen UI shown over the lock screen when a geofence fires -->
+        <activity
+            android:name=".ui.alarm.AlarmActivity"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true" />
+
+        <!-- Explicit PendingIntent target used by GeofencingClient. No intent-filter
+             needed/wanted — it's never invoked implicitly. -->
+        <receiver
+            android:name=".geofencing.GeofenceBroadcastReceiver"
+            android:exported="false" />
+
+        <!-- Re-arms all saved geofences after reboot or app update -->
+        <receiver
+            android:name=".geofencing.BootCompletedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+          AlarmPlaybackService (for a continuously looping alarm siren) is declared in
+          earlier messages but was never actually implemented as a class, so it's
+          deliberately left out here along with FOREGROUND_SERVICE, FOREGROUND_SERVICE_SPECIAL_USE
+          and WAKE_LOCK — nothing in this project currently uses them, and Play policy
+          flags permissions an app declares but never exercises. Re-add all four together
+          once that service is built.
+        -->
+
+    </application>
+
+</manifest>

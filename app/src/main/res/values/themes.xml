@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Deliberately a plain framework theme, not Theme.Material3.* — this app has no XML
+      Views, so pulling in com.google.android.material:material purely for an XML theme
+      parent would be an unused dependency. This just governs the window before Compose's
+      own MaterialTheme (set in MainActivity) takes over.
+    -->
+    <style name="Theme.CommuteCue" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
